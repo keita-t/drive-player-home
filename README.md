@@ -13,7 +13,6 @@ The site publishes static HTML from the root of the main branch. The document bo
 
 ## Microsoft publisher domain
 
-The Microsoft publisher domain verification file is maintained in [`.well-known/microsoft-identity-association.json`](.well-known/microsoft-identity-association.json).
-Microsoft requires it at the domain root, so the [root Pages repository](https://github.com/keita-t/keita-t.github.io) publishes this file at [the verification URL](https://keita-t.github.io/.well-known/microsoft-identity-association.json).
+The Microsoft publisher domain verification file is maintained in [`.well-known/microsoft-identity-association.json`](.well-known/microsoft-identity-association.json) and is available on the [project site](https://keita-t.github.io/drive-player-legal/.well-known/microsoft-identity-association.json).
 
-After editing the association file, run the [Publish Microsoft domain verification workflow](https://github.com/keita-t/keita-t.github.io/actions/workflows/publish-verification.yml) in the root Pages repository to deploy the updated file.
+Microsoft Entra requires the file at `https://keita-t.github.io/.well-known/microsoft-identity-association.json` when verifying `keita-t.github.io`. Serving that URL requires a [user-level GitHub Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). See [Microsoft's publisher domain configuration instructions](https://learn.microsoft.com/en-us/entra/identity-platform/howto-configure-publisher-domain).
