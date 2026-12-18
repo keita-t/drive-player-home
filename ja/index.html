@@ -3,29 +3,134 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>法務情報 | DrivePlayer</title>
-  <link rel="stylesheet" href="../style.css">
+  <meta name="theme-color" content="#101013">
+  <title>DrivePlayer — Android 用音楽・動画プレイヤー</title>
+  <meta name="description" content="端末とクラウドにある音楽や動画を、ひとつのライブラリから探して再生できる Android アプリです。">
+  <link rel="icon" href="../assets/driveplayer.png">
   <link rel="alternate" hreflang="en" href="../">
+  <link rel="preload" href="../assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../assets/sunset.webp" as="image">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../home.css">
+  <script src="../player.js" defer></script>
 </head>
-<body>
+<body class="home">
   <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="../ja/">DrivePlayer</a>
-      <a class="language" href="../" hreflang="en" lang="en">English</a>
+    <div class="wrap header-inner">
+      <a class="brand" href="./"><img src="../assets/driveplayer.png" alt="" width="40" height="40">DrivePlayer</a>
+      <nav id="menu" aria-label="メインメニュー">
+        <a href="#features">機能</a>
+        <a href="#start">使い方</a>
+        <a href="privacy-policy/">プライバシーポリシー</a>
+        <a href="terms-of-service/">利用規約</a>
+      </nav>
+      <a class="language" lang="en" hreflang="en" href="../"><svg class="icon globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>English</a>
+      <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="メニュー"><svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </div>
   </header>
-  <main class="container">
-<h1>法務情報</h1>
-<ul class="document-list">
-  <li><a href="../ja/privacy-policy/">プライバシーポリシー</a></li>
-  <li><a href="../ja/terms-of-service/">利用規約</a></li>
-</ul>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap stage">
+        <div class="pitch">
+          <p class="platform"><svg class="icon phone" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>Android 11 以降</p>
+          <h1 id="headline">音楽も、動画も。<br><span>ひとつの場所で。</span></h1>
+          <p class="intro">端末とクラウドにある音楽や動画を、ひとつのライブラリから探して再生できる Android アプリです。</p>
+          <div class="actions">
+            <a class="primary" href="#features">機能を見る <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+            <button class="sample toggle" type="button"><svg class="icon play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" d="M6.5 4.6Q6.5 3 8 3.9l12 7.25q1.4.85 0 1.7L8 20.1q-1.5.9-1.5-.7Z"/></svg><svg class="icon pause" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4.6" d="M7.8 5.5v13m8.4-13v13" stroke-linecap="butt"/></svg><span>試聴する</span></button>
+          </div>
+        </div>
+
+        <section class="device" aria-label="サンプル音源で試せるプレイヤーのイメージ">
+          <div class="screen">
+            <div class="status-bar" aria-hidden="true">9:41<span></span><svg class="icon status" viewBox="0 0 52 20" aria-hidden="true"><path d="M2 15v-1m3 1v-4m3 4V8m3 7V5m6 4q5-4 10 0m-8 2.6q3-2.5 6 0M22 15h.01"/><rect x="33" y="6" width="15" height="9" rx="2" stroke-width="1.2"/><path d="M50 9v3"/><rect x="35" y="8" width="10.8" height="5" fill="currentColor" stroke="none" rx="1"/></svg></div>
+            <div class="screen-top">
+              <svg class="icon sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4m4-9v14m4-17v20m4-15v10m4-7v4" stroke-width="2.4"/></svg>
+              <span id="screen-title">再生中</span>
+              <button type="button" class="show-tracks" aria-controls="tracks" aria-expanded="false" aria-label="試聴用プレイリスト"><svg class="icon list" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12M3 10h9M3 15h5m9 2V9l5-1"/><ellipse cx="14" cy="17.5" rx="3" ry="2.5"/></svg></button>
+            </div>
+            <div class="album">
+              <div class="cover art-0" id="art"></div>
+              <ul id="tracks" hidden>
+              <li><button type="button" data-src="../assets/afterglow.mp3" data-duration="24" aria-current="true"><span class="cover art-0"></span><span class="track-title">Afterglow</span><span>0:24</span></button></li>
+              <li><button type="button" data-src="../assets/undertow.mp3" data-duration="30"><span class="cover art-1"></span><span class="track-title">Undertow</span><span>0:30</span></button></li>
+              <li><button type="button" data-src="../assets/nightfall.mp3" data-duration="20"><span class="cover art-2"></span><span class="track-title">Nightfall</span><span>0:20</span></button></li>
+              </ul>
+            </div>
+            <div class="song" aria-live="polite">
+              <strong>Afterglow</strong>
+              <span>DrivePlayer Sessions</span>
+            </div>
+            <div class="progress">
+              <input type="range" aria-label="再生位置" min="0" max="24" step="0.1" value="0">
+              <div><span id="elapsed">0:00</span><span id="total">0:24</span></div>
+            </div>
+            <div class="controls">
+              <button type="button" class="shuffle-track" aria-label="シャッフル" aria-pressed="false"><svg class="icon shuffle" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h1c6 0 8 12 14 12h3m-3-3 3 3-3 3M3 18h1q2.5 0 5-3.5m5-5C15.5 7.4 16.5 6 19 6h2m-3-3 3 3-3 3"/></svg></button>
+              <button type="button" class="previous" aria-label="前の曲"><svg class="icon next" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 5.5 15 12 5 18.5Z"/><path stroke-width="2.8" d="M18.5 5.8v12.4"/></svg></button>
+              <button type="button" class="toggle transport" aria-label="再生"><svg class="icon play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" d="M6.5 4.6Q6.5 3 8 3.9l12 7.25q1.4.85 0 1.7L8 20.1q-1.5.9-1.5-.7Z"/></svg><svg class="icon pause" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4.6" d="M7.8 5.5v13m8.4-13v13" stroke-linecap="butt"/></svg></button>
+              <button type="button" class="forward" aria-label="次の曲"><svg class="icon next" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 5.5 15 12 5 18.5Z"/><path stroke-width="2.8" d="M18.5 5.8v12.4"/></svg></button>
+              <button type="button" class="repeat-track" aria-label="1 曲リピート" aria-pressed="false"><svg class="icon repeat" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 2 3.5 3.5L15 9M18 5.5H7q-4 0-4 4V12m6 10-3.5-3.5L9 15m-3 3.5h11q4 0 4-4V12"/></svg></button>
+            </div>
+            <audio preload="none" src="../assets/afterglow.mp3"></audio>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="features wrap" id="features" aria-label="機能">
+      <h2 class="visually-hidden">機能</h2>
+      <ul>
+      <li>
+        <svg class="icon cloud" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 19H7a5 5 0 0 1-1.25-9.84 6.7 6.7 0 0 1 13 1.8A4.1 4.1 0 0 1 18 19h-1.5"/><path d="M12 12v9m-3-3 3 3 3-3"/></svg>
+        <h3>端末とクラウドを連携</h3>
+        <p>Google Drive™、Microsoft OneDrive、Dropbox のほか、端末内のフォルダも登録できます。</p>
+      </li>
+      <li>
+        <svg class="icon list" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12M3 10h9M3 15h5m9 2V9l5-1"/><ellipse cx="14" cy="17.5" rx="3" ry="2.5"/></svg>
+        <h3>スマートプレイリスト</h3>
+        <p>好きな曲を選んで並べたり、ジャンルやアーティスト、年代を指定して自動で集めたりできます。</p>
+      </li>
+      <li>
+        <svg class="icon sliders" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v10m0 4v4m7-18v4m0 4v10m7-18v8m0 4v6"/><circle cx="5" cy="15" r="2"/><circle cx="12" cy="9" r="2"/><circle cx="19" cy="13" r="2"/></svg>
+        <h3>好みに合わせて再生</h3>
+        <p>イコライザーで音質を調整。動画では再生速度や字幕を切り替えたり、小窓で再生したりできます。</p>
+      </li>
+      <li>
+        <svg class="icon shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C9 4 6 5 4 5v6q0 7 8 11c5.33-2.67 8-6.33 8-11V5c-2 0-5-1-8-3Z"/><path d="m8.5 12 2.5 2.5 5-5"/></svg>
+        <h3>読み取り専用</h3>
+        <p>ライブラリは端末に保存されます。元のファイルは読み取り専用で扱い、書き換えや削除を行いません。</p>
+      </li>
+      </ul>
+    </section>
+    <div class="guide wrap" id="start">
+      <section>
+        <h2>使い方</h2>
+        <ol>
+        <li><h3>メディアソースを追加</h3><p>dPlayer の「その他」→「設定」→「メディアソース」→「ソースを追加」を開き、端末内のメディアやクラウドのアカウントを選びます。</p></li>
+        <li><h3>ライブラリを同期</h3><p>追加したソースを開いて「同期」をタップします。特定のフォルダだけを取り込むには、初回同期の前に「フォルダを選択」で指定します。</p></li>
+        <li><h3>音楽や動画を探して再生</h3><p>「音楽」でアーティストやアルバムから探すほか、「動画」の一覧やタイトル検索からも再生できます。</p></li>
+        </ol>
+      </section>
+      <section>
+        <h2>よくある質問</h2>
+        <details><summary>対応している端末は？</summary><p>Android 11 以降に対応しています。端末には「dPlayer」という名前で表示されます。</p></details>
+        <details><summary>クラウドのアカウントは必要ですか？</summary><p>端末内のファイルはログインせずに再生できます。クラウドを使う場合は「設定」→「アカウント」で接続し、ソースの追加時に選択してください。利用できるサービスはアプリのバージョンによって異なります。</p></details>
+        <details><summary>同期が途中で止まったら？</summary><p>同じメディアソースを開き、もう一度「同期」をタップすると、続きから再開できます。</p></details>
+        <details><summary>ファイルはどのように扱われますか？</summary><p>タグやカバー画像を読み取り、端末上に検索用のライブラリを作ります。クラウドのファイルには、選択したサービスに直接接続してアクセスします。 <a href="privacy-policy/">プライバシーポリシー</a></p></details>
+      </section>
+    </div>
   </main>
   <footer class="site-footer">
-    <nav class="container footer-nav" aria-label="法務文書">
-    <a href="../ja/privacy-policy/">プライバシーポリシー</a>
-    <a href="../ja/terms-of-service/">利用規約</a>
-    </nav>
+    <div class="wrap">
+      <div class="footer-links">
+        <a class="brand" href="./"><img src="../assets/driveplayer.png" alt="" width="40" height="40">DrivePlayer</a>
+        <a href="privacy-policy/">プライバシーポリシー</a>
+        <a href="terms-of-service/">利用規約</a>
+        <a class="language" lang="en" hreflang="en" href="../"><svg class="icon globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>English</a>
+      </div>
+      <p>Google Drive は Google LLC の商標です。</p>
+    </div>
   </footer>
 </body>
 </html>
