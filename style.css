@@ -1,0 +1,130 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light dark;
+  --background: #fff;
+  --text: #202631;
+  --muted: #526071;
+  --line: #dbe1e8;
+  --link: #1555a0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #171c24;
+    --text: #edf0f5;
+    --muted: #b2bdcc;
+    --line: #374151;
+    --link: #a2c9ff;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 4px;
+}
+
+.container,
+.header-inner {
+  width: min(100% - 2.5rem, 46rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.1rem;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.language {
+  font-size: 0.95rem;
+}
+
+main {
+  padding-block: 3rem 4rem;
+}
+
+h1 {
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.75rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  margin: 2rem 0 0.6rem;
+}
+
+p {
+  margin-block: 0.6rem 1rem;
+}
+
+ul {
+  padding-inline-start: 1.5rem;
+}
+
+.document-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.document-list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.document-list a {
+  display: block;
+  padding-block: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  padding-block: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.footer-nav a[aria-current="page"] {
+  color: var(--muted);
+}
